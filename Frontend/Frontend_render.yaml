@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-avatar-frontend
+    runtime: python
+    rootDir: Frontend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120
+    envVars:
+      - key: FASTAPI_URL
+        sync: false        # ← Set this to your Backend URL, e.g. https://ai-avatar-backend.onrender.com
+      - key: SECRET_KEY
+        generateValue: true  # ← Render auto-generates a secure random value
+      - key: PYTHON_VERSION
+        value: "3.11.0"
